@@ -316,30 +316,26 @@ def becker_constructive(LOP):
 
 def simple_row_col_subtraction(LOP):
 
-    """Construct an ordering by greedily selecting the largest row score.
-
-    The score for each item is its row sum in ``LOP - LOP.T``. At each
-    step, the remaining item with the highest score is appended to the
-    ordering and removed from consideration. Scores are computed from the
-    original matrix and are not recalculated after each selection.
+    """Construct an ordering by repeatedly selecting the remaining index
+    with the largest row sum in the restricted difference matrix.
 
     Args:
         LOP: A square NumPy array representing the LOP instance.
 
     Returns:
-        A NumPy array of original indices defining the constructed ordering.
+        A NumPy array of indices in the order they were selected.
     """
 
     n = len(LOP)
-    A = np.copy(LOP)
+    D = LOP - LOP.T
 
     indexes = np.arange(n)
     sigma = np.array([], dtype=int)
 
     while len(indexes) > 0:
 
-        q = (A - A.T).sum(axis=1)
-        i = np.argmax(q[indexes])
+        q =D[np.ix_(indexes, indexes)].sum(axis=1)
+        i = np.argmax(q)
 
         sigma = np.append(sigma, indexes[i])
         indexes = np.delete(indexes, i)
