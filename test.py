@@ -448,29 +448,31 @@ eps_list = np.concatenate(([0.0], 10.0**np.linspace(-2, 2.5, 19)), dtype=np.floa
 num_eps = len(eps_list)
 n_iter = 20
 
+filename = "data"
+
 # Folder in which the data will be saved
-os.makedirs("data", exist_ok=True)
+os.makedirs(filename, exist_ok=True)
 
 # We save the common metadata
-np.savez("data/metadata.npz", n_list=n_list, eps_list=eps_list, n_iter=n_iter)
+np.savez(f"{filename}/metadata.npz", n_list=n_list, eps_list=eps_list, n_iter=n_iter)
 
 for n in n_list:
 
     # Creation of the files 
     matrices = open_memmap(
-        f"data/n{n}_matrices.npy", mode="w+", dtype=np.float64, shape=(num_eps, n_iter, n, n)
+        f"{filename}/n{n}_matrices.npy", mode="w+", dtype=np.float64, shape=(num_eps, n_iter, n, n)
     )
     sigma_max_arr = open_memmap(
-        f"data/n{n}_sigma_max.npy", mode="w+", dtype=np.int64, shape=(num_eps, n_iter, n)
+        f"{filename}/n{n}_sigma_max.npy", mode="w+", dtype=np.int64, shape=(num_eps, n_iter, n)
     )
     sigma_min_arr = open_memmap(
-        f"data/n{n}_sigma_min.npy", mode="w+", dtype=np.int64, shape=(num_eps, n_iter, n)
+        f"{filename}/n{n}_sigma_min.npy", mode="w+", dtype=np.int64, shape=(num_eps, n_iter, n)
     )
     algs = open_memmap(
-        f"data/n{n}_algs.npy", mode="w+", dtype=np.int64, shape=(4, num_eps, n_iter, n)
+        f"{filename}/n{n}_algs.npy", mode="w+", dtype=np.int64, shape=(4, num_eps, n_iter, n)
     )
     errors = open_memmap(
-        f"data/n{n}_errors.npy", mode="w+", dtype=np.float64, shape=(4, num_eps, n_iter)
+        f"{filename}/n{n}_errors.npy", mode="w+", dtype=np.float64, shape=(4, num_eps, n_iter)
     )
 
     for e_idx, eps in enumerate(eps_list):
